@@ -1,4 +1,5 @@
-import 'package:calculator/pages/home_page.dart';
+
+import 'package:calculator/pages/second_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.black),
       ),
       debugShowCheckedModeBanner: false,
-      home: const MyHomePage(),
+      home: const SecondHome(),
     );
   }
 }
