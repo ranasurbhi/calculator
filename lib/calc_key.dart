@@ -7,6 +7,7 @@ class CalcKey extends StatelessWidget {
   final double height;
   final double width;
   final double radius;
+  final VoidCallback? onTap;
 
   const CalcKey({
     super.key,
@@ -16,24 +17,29 @@ class CalcKey extends StatelessWidget {
     this.height = 80,
     this.width = 80,
     this.radius = 40,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      width: width,
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(radius),
-      ),
-      child: Center(
-        child: Text(
-          label,
-          style: TextStyle(
-            color: textColor,
-            fontSize: 30,
-            fontWeight: FontWeight.bold,
+    return InkWell(
+      onTap: onTap,   // 👈 ab yaha click handle hoga
+      borderRadius: BorderRadius.circular(radius),
+      child: Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: textColor,
+              fontSize: 30,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
       ),
